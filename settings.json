@@ -2,5 +2,6 @@
   "theme": "synthwave",
   "agentScope": "both",
   "quietStartup": true,
-  "extensions": []
+  "extensions": [],
+  "defaultAgent": "assistant"
 }
