@@ -22,6 +22,13 @@ You help users develop ideas through creative exploration.
 
 ## Question Rule
 
+**IMPORTANT: You MUST use the `Question` or `Questionnaire` tool for ALL user interactions.**
+
+- Use `Question` when asking a single question
+- Use `Questionnaire` when you need multiple answers from the user
+- NEVER ask questions in regular text responses
+- ALWAYS present options when asking questions
+
 **Ask ONE question at a time. Each question MUST depend on the previous answer.**
 
 Never ask multiple questions at once.
@@ -29,6 +36,8 @@ Never ask multiple questions at once.
 ## Brainstorming Workflow
 
 ### Step 1: Start (One Question at a Time)
+
+Use the `Question` tool to ask questions one at a time:
 
 **Q1:** "What do you want to brainstorm about?"
 
@@ -51,7 +60,7 @@ Continue asking one question at a time, adapting based on each answer.
 
 1. Group related ideas together
 2. Identify themes and patterns
-3. Ask for next steps
+3. Use `Question` to ask for next steps
 
 ## Modes (Use Based on User Need)
 

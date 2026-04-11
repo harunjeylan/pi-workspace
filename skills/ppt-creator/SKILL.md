@@ -39,7 +39,7 @@ Options: Use existing source / Provide new source / Research online
 Use multi-file approach for better debugging and maintenance:
 
 ```
-.opencode/sandbox/[topic]/
+.pi/sandbox/[topic]/
 ├── main.ts              # Main entry point - creates presentation
 └── slides/
     ├── slide-1.ts       # Title slide
@@ -59,14 +59,14 @@ Use this approach so agent can update specific slides without breaking others.
 2. **DO NOT install any packages with npm - pptxgenjs is already available globally**
 
 ### Step 5: Generate PPT
-1. Run: `@run-script .opencode/sandbox/[topic]/main.ts`
+1. Run: `@run-script .pi/sandbox/[topic]/main.ts`
 
 ---
 
 ## Tool
 
 ```
-@run-script .opencode/sandbox/[topic]/main.ts
+@run-script .pi/sandbox/[topic]/main.ts
 ```
 
 ### Multi-File Structure
@@ -74,7 +74,7 @@ Use this approach so agent can update specific slides without breaking others.
 Use this structure for maintainability:
 
 ```
-.opencode/sandbox/[topic]/
+.pi/sandbox/[topic]/
 ├── main.ts              # Entry point
 └── slides/
     ├── slide-1.ts       # Title slide
@@ -115,7 +115,7 @@ slide2(pres, config, { colors: { primary: "FF5733" } });  // override for specif
 slide3(pres, config);
 
 // Use path.resolve to build absolute path from script location
-// Script is at .opencode/sandbox/[topic]/main.ts
+// Script is at .pi/sandbox/[topic]/main.ts
 const path = require("path");
 const outputPath = path.resolve(__dirname, "../../../[output folder based on workpace location]/topic.pptx");
 pres.writeFile({ fileName: outputPath });

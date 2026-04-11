@@ -3,7 +3,7 @@ node_modules/
 package-lock.json
 sandbox/
 /**/*/.venv/
+sessions/
+bin/
 .env
-bun/
 auth.json
-sessions

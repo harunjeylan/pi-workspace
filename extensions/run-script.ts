@@ -1,7 +1,7 @@
 /**
  * Run Script Extension
  *
- * Provides a tool and command to run TypeScript or JavaScript files using Node.js.
+ * Provides a tool and command to run TypeScript or JavaScript files using Bun.
  *
  * Usage:
  * - LLM can call the `run-script` tool with a filePath argument
@@ -43,11 +43,20 @@ function streamToString(stream: NodeJS.ReadableStream): Promise<string> {
 }
 
 /**
- * Execute a script file using Node.js
+ * Execute a script file using Bun
+ * Uses NODE_PATH to find node_modules from ~/.pi/agent
  */
 async function runScript(filePath: string): Promise<RunResult> {
 	return new Promise((resolve) => {
-		const proc = spawn("node", [filePath], {
+		// Use NODE_PATH to include ~/.pi/agent/node_modules
+		const agentDir = `${process.env.HOME}/.pi/agent`;
+		const nodeModulesPath = `${agentDir}/node_modules`;
+		
+		const proc = spawn("bun", [filePath], {
+			env: {
+				...process.env,
+				NODE_PATH: nodeModulesPath,
+			},
 			stdout: "pipe",
 			stderr: "pipe",
 		});
@@ -82,7 +91,7 @@ export default function (pi: ExtensionAPI) {
 	pi.registerTool({
 		name: "run-script",
 		label: "Run Script",
-		description: "Run a TypeScript or JavaScript file using Node.js. Executes the file and returns stdout, stderr, and exit code.",
+		description: "Run a TypeScript or JavaScript file using Bun. Executes the file and returns stdout, stderr, and exit code.",
 		parameters: RunScriptParams,
 
 		async execute(_toolCallId, params, _signal, _onUpdate, ctx: ExtensionContext): Promise<{
@@ -152,7 +161,7 @@ export default function (pi: ExtensionAPI) {
 
 	// Register /run command for users
 	pi.registerCommand("run", {
-		description: "Run a TypeScript or JavaScript file using Node.js",
+		description: "Run a TypeScript or JavaScript file using Bun",
 		handler: async (args, ctx: ExtensionContext) => {
 			if (!args || args.length === 0) {
 				ctx.ui.notify("Usage: /run <filePath>", "error");
