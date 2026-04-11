@@ -4,3 +4,6 @@ package-lock.json
 sandbox/
 /**/*/.venv/
 .env
+bun/
+auth.json
+sessions

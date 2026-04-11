@@ -1,7 +1,10 @@
 {
+  "lastChangelogVersion": "0.66.1",
   "theme": "synthwave",
   "agentScope": "both",
   "quietStartup": true,
   "extensions": [],
-  "defaultAgent": "assistant"
+  "defaultAgent": "assistant",
+  "defaultProvider": "opencode",
+  "defaultModel": "big-pickle"
 }
