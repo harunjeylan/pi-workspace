@@ -671,7 +671,12 @@ export default function (pi: ExtensionAPI) {
   function loadSettings(): { defaultAgent?: string } {
     try {
       const homeDir = os.homedir();
-      const settingsPath = osPath.join(homeDir, ".pi", "settings.json");
+      const settingsPath = osPath.join(
+        homeDir,
+        ".pi",
+        "agent",
+        "settings.json",
+      );
       if (fs.existsSync(settingsPath)) {
         const content = fs.readFileSync(settingsPath, "utf-8");
         return JSON.parse(content);
